@@ -211,6 +211,18 @@ function render(){
 ['search','filter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('clearSearch').onclick=()=>{$('search').value='';$('filter').value='all';$('sort').value='priority';render();};
 render();
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://pkmtsbztwofzmlsojlvx.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ip0RyDQg-36xqhis6JaLjg_we1iEJYA";
+
+window.focusflowSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("FocusFlow connected to Supabase!");
 </script>
 </body>
 </html>
