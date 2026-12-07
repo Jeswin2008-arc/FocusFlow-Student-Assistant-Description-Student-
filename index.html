@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17213d">
+<title>FocusFlow — Student Assistant</title>
+<style>
+:root{
+  --navy:#17213d;--ink:#202944;--muted:#71809c;--bg:#f4f6fb;--card:#fff;
+  --green:#10b981;--yellow:#eab308;--teal:#0891b2;--red:#e23d28;
+  --line:#e7ebf3;--blue:#5366d9;--shadow:0 10px 30px rgba(31,45,82,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(125deg,#17213d,#293967);color:white;padding:22px max(18px,calc((100% - 1180px)/2))}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:22px}
+.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:#c6d0eb;font-size:12px}
+.header-date{color:#dce4fa;font-size:13px}
+main{max-width:1180px;margin:auto;padding:22px 18px 48px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:18px;flex-wrap:wrap}
+.welcome h2{margin:0 0 5px;font-size:25px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:11px;padding:12px 16px;font-weight:700;box-shadow:0 5px 14px #5366d933}
+.secondary{background:#eef1ff;color:#394bb4;border:0;border-radius:10px;padding:10px 13px;font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow)}
+.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:5px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.toolbar input{flex:1;min-width:180px}
+.field, input,select,textarea{border:1px solid #dce2ee;border-radius:10px;background:#fff;padding:11px 12px;color:var(--ink);width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#8290ec;box-shadow:0 0 0 3px #5366d91a}
+.toolbar select{width:auto;min-width:145px}
+.matrix-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px;flex-wrap:wrap}
+.matrix-head h3{margin:0;font-size:18px}.matrix-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quad{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);min-height:210px}
+.qhead{padding:14px 16px;color:white;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qhead h4{margin:0;font-size:17px}.qhead p{margin:3px 0 0;font-size:12px;opacity:.92}
+.qhead .count{background:#ffffff30;padding:5px 9px;border-radius:20px;font-size:12px}
+.do .qhead{background:var(--green)}.schedule .qhead{background:var(--yellow);color:#332900}
+.delegate .qhead{background:var(--teal)}.delete .qhead{background:var(--red)}
+.tasks{padding:11px;min-height:125px}
+.task{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px;background:#fff}
+.task:last-child{margin-bottom:0}
+.tasktop{display:flex;gap:9px;align-items:flex-start}
+.tasktop input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--blue);flex-shrink:0}
+.taskbody{flex:1;min-width:0}.tasktitle{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.task.done .tasktitle{text-decoration:line-through;color:#8993a8}
+.meta{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{border-radius:20px;padding:3px 7px;font-size:10px;font-weight:700;background:#f0f2f7;color:#59647b}
+.pill.late{background:#fff0ed;color:#c33a25}.pill.soon{background:#fff8df;color:#8b6500}
+.actions{display:flex;gap:5px}.iconbtn{border:0;background:#f2f4f9;color:#63708a;border-radius:8px;padding:6px 8px;font-size:12px}
+.empty{color:#98a1b3;text-align:center;font-size:12px;padding:25px 8px}
+.bottomgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-size:16px}
+.progressbar{height:9px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:10px 0}
+.progressbar div{height:100%;background:linear-gradient(90deg,#5366d9,#10b981);width:0;transition:width .2s}
+.tip{background:#f0f3ff;border-radius:11px;padding:12px;color:#46558f;font-size:13px;line-height:1.5}
+.overlay{position:fixed;inset:0;background:#10182c99;display:none;align-items:center;justify-content:center;padding:15px;z-index:5}
+.overlay.show{display:flex}
+.modal{background:#fff;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0003}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modalhead h3{margin:0}.close{border:0;background:#f0f2f7;border-radius:9px;padding:7px 10px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formrow{margin-bottom:12px}.formrow label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#536079}
+.full{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);line-height:1.45;margin-top:5px}
+.modalbuttons{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+footer{text-align:center;color:#98a1b3;font-size:11px;padding:22px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.bottomgrid{grid-template-columns:1fr}.matrix{gap:9px}.qhead{padding:12px}.qhead h4{font-size:14px}.qhead p{font-size:10px}.tasks{padding:8px}.task{padding:9px}}
+@media(max-width:480px){main{padding:18px 12px 35px}.matrix{grid-template-columns:1fr}.quad{min-height:150px}.welcome h2{font-size:22px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.header-date{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand"><div class="logo">🎓</div><div><h1>FocusFlow</h1><p>AI Student Assistant · Plan with purpose</p></div></div>
+    <div class="header-date" id="headerDate"></div>
+  </div>
+</header>
+<main>
+  <section class="welcome">
+    <div><h2>Your priorities, clearly organised.</h2><p>Put every task in the right quadrant and focus on what matters most.</p></div>
+    <button class="primary" id="addBtn">＋ Add a task</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>Total tasks</span><strong id="total">0</strong></div>
+    <div class="stat"><span>Important & urgent</span><strong id="firstCount">0</strong></div>
+    <div class="stat"><span>Completed</span><strong id="completed">0</strong></div>
+    <div class="stat"><span>Overdue</span><strong id="overdue">0</strong></div>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search tasks or subjects…">
+    <select id="filter"><option value="all">All tasks</option><option value="open">Pending only</option><option value="done">Completed only</option><option value="overdue">Overdue only</option></select>
+    <select id="sort"><option value="priority">Sort: Priority</option><option value="date">Sort: Due date</option><option value="newest">Sort: Recently added</option></select>
+  </div>
+
+  <div class="matrix-head"><div><h3>The Eisenhower Matrix</h3><p>Urgency and importance decide where each task belongs.</p></div><button class="secondary" id="clearSearch">Clear filters</button></div>
+
+  <section class="matrix" aria-label="Eisenhower task matrix">
+    <article class="quad do"><div class="qhead"><div><h4>① DO FIRST</h4><p>Important + Urgent · Do it now</p></div><span class="count" id="count-do">0 tasks</span></div><div class="tasks" id="list-do"></div></article>
+    <article class="quad schedule"><div class="qhead"><div><h4>② SCHEDULE</h4><p>Important + Not urgent · Plan it</p></div><span class="count" id="count-schedule">0 tasks</span></div><div class="tasks" id="list-schedule"></div></article>
+    <article class="quad delegate"><div class="qhead"><div><h4>③ DELEGATE</h4><p>Not important + Urgent · Ask for help</p></div><span class="count" id="count-delegate">0 tasks</span></div><div class="tasks" id="list-delegate"></div></article>
+    <article class="quad delete"><div class="qhead"><div><h4>④ ELIMINATE</h4><p>Not important + Not urgent · Limit it</p></div><span class="count" id="count-delete">0 tasks</span></div><div class="tasks" id="list-delete"></div></article>
+  </section>
+
+  <section class="bottomgrid">
+    <div class="panel"><h3>📈 Your progress</h3><div style="display:flex;justify-content:space-between;font-size:13px"><span>Tasks completed</span><b id="progressText">0%</b></div><div class="progressbar"><div id="progressFill"></div></div><p style="font-size:12px;color:#71809c;margin:0" id="progressCaption">Add a task to begin tracking your progress.</p></div>
+    <div class="panel"><h3>💡 Focus tip</h3><div class="tip"><b>Protect your important work.</b><br>Start with the DO FIRST quadrant. Set aside time for SCHEDULE tasks before they become urgent. Delegate only when someone else can reasonably help.</div></div>
+  </section>
+</main>
+<footer>FocusFlow · Student productivity workspace · Your tasks stay in this browser on this device.</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modalhead"><h3 id="modalTitle">Add a task</h3><button class="close" id="closeModal">✕</button></div>
+    <form id="taskForm">
+      <div class="formgrid">
+        <div class="formrow full"><label for="title">Task name *</label><input id="title" maxlength="100" placeholder="e.g. Complete Mathematics assignment" required></div>
+        <div class="formrow"><label for="subject">Subject / category</label><input id="subject" placeholder="e.g. Mathematics"></div>
+        <div class="formrow"><label for="due">Due date (optional)</label><input id="due" type="date"></div>
+        <div class="formrow"><label for="importance">Is it important?</label><select id="importance"><option value="yes">Yes — important</option><option value="no">No — not important</option></select></div>
+        <div class="formrow"><label for="urgency">Is it urgent?</label><select id="urgency"><option value="yes">Yes — urgent</option><option value="no">No — not urgent</option></select></div>
+        <div class="formrow full"><label for="notes">Notes (optional)</label><textarea id="notes" rows="2" placeholder="Any details or next step…"></textarea><div class="hint">The two answers above automatically place your task in the correct matrix quadrant.</div></div>
+      </div>
+      <div class="modalbuttons"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" type="submit">Save task</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const KEY='focusflow_tasks_v1';
+let tasks=[];
+let editingId=null;
+try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(tasks))tasks=[];}catch(e){tasks=[];}
+const $=id=>document.getElementById(id);
+const today=new Date(); today.setHours(0,0,0,0);
+$('headerDate').textContent=today.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const quadrant=t=>t.important==='yes'?(t.urgent==='yes'?'do':'schedule'):(t.urgent==='yes'?'delegate':'delete');
+const names={do:'DO FIRST',schedule:'SCHEDULE',delegate:'DELEGATE',delete:'ELIMINATE'};
+function persist(){localStorage.setItem(KEY,JSON.stringify(tasks));render();}
+function openModal(task=null){
+  editingId=task?task.id:null;
+  $('modalTitle').textContent=task?'Edit task':'Add a task';
+  $('title').value=task?.title||'';$('subject').value=task?.subject||'';
+  $('due').value=task?.due||'';$('importance').value=task?.important||'yes';
+  $('urgency').value=task?.urgent||'yes';$('notes').value=task?.notes||'';
+  $('overlay').classList.add('show');$('title').focus();
+}
+function closeModal(){$('overlay').classList.remove('show');editingId=null;}
+$('addBtn').onclick=()=>openModal();
+$('closeModal').onclick=closeModal;$('cancelBtn').onclick=closeModal;
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+$('taskForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data={title:$('title').value.trim(),subject:$('subject').value.trim(),due:$('due').value,important:$('importance').value,urgent:$('urgency').value,notes:$('notes').value.trim()};
+  if(!data.title)return;
+  if(editingId){tasks=tasks.map(t=>t.id===editingId?{...t,...data}:t);}
+  else tasks.unshift({id:Date.now().toString(),...data,done:false,created:Date.now()});
+  closeModal();persist();
+});
+function isOverdue(t){return !!t.due&&!t.done&&new Date(t.due+'T00:00:00')<today;}
+function taskCard(t){
+  const el=document.createElement('div');el.className='task'+(t.done?' done':'');
+  const top=document.createElement('div');top.className='tasktop';
+  const check=document.createElement('input');check.type='checkbox';check.checked=!!t.done;check.setAttribute('aria-label','Mark task complete');check.onchange=()=>{t.done=check.checked;persist();};
+  const body=document.createElement('div');body.className='taskbody';
+  const title=document.createElement('div');title.className='tasktitle';title.textContent=t.title;
+  const meta=document.createElement('div');meta.className='meta';
+  if(t.subject){const s=document.createElement('span');s.textContent=t.subject;meta.append(s);}
+  if(t.due){const d=document.createElement('span');d.textContent='Due '+new Date(t.due+'T00:00:00').toLocaleDateString();d.className=isOverdue(t)?'pill late':(!t.done&&t.due===today.toISOString().slice(0,10)?'pill soon':'');meta.append(d);}
+  if(t.done){const p=document.createElement('span');p.className='pill';p.textContent='Completed';meta.append(p);}
+  else if(t.urgent==='yes'){const p=document.createElement('span');p.className='pill';p.textContent='Urgent';meta.append(p);}
+  body.append(title,meta);
+  if(t.notes){const n=document.createElement('div');n.style.cssText='font-size:11px;color:#7b8498;margin-top:6px;overflow-wrap:anywhere';n.textContent=t.notes;body.append(n);}
+  const actions=document.createElement('div');actions.className='actions';
+  const edit=document.createElement('button');edit.className='iconbtn';edit.textContent='Edit';edit.onclick=()=>openModal(t);
+  const del=document.createElement('button');del.className='iconbtn';del.textContent='Delete';del.setAttribute('aria-label','Delete '+t.title);del.onclick=()=>{if(confirm('Delete this task?')){tasks=tasks.filter(x=>x.id!==t.id);persist();}};
+  actions.append(edit,del);top.append(check,body,actions);el.append(top);return el;
+}
+function render(){
+  const search=$('search').value.toLowerCase().trim(),filter=$('filter').value,sort=$('sort').value;
+  let visible=tasks.filter(t=>{
+    const match=(t.title+' '+t.subject+' '+t.notes).toLowerCase().includes(search);
+    const f=filter==='all'||(filter==='open'&&!t.done)||(filter==='done'&&t.done)||(filter==='overdue'&&isOverdue(t));
+    return match&&f;
+  });
+  if(sort==='date')visible.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  else if(sort==='newest')visible.sort((a,b)=>(b.created||0)-(a.created||0));
+  else visible.sort((a,b)=>['do','schedule','delegate','delete'].indexOf(quadrant(a))-['do','schedule','delegate','delete'].indexOf(quadrant(b)));
+  ['do','schedule','delegate','delete'].forEach(q=>{
+    const box=$('list-'+q);box.replaceChildren();
+    const items=visible.filter(t=>quadrant(t)===q);
+    $('count-'+q).textContent=items.length+' task'+(items.length===1?'':'s');
+    if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=search||filter!=='all'?'No matching tasks here.':'No tasks yet. Add one when ready.';box.append(empty);}
+    items.forEach(t=>box.append(taskCard(t)));
+  });
+  const completed=tasks.filter(t=>t.done).length,percent=tasks.length?Math.round(completed/tasks.length*100):0;
+  $('total').textContent=tasks.length;$('firstCount').textContent=tasks.filter(t=>quadrant(t)==='do'&&!t.done).length;
+  $('completed').textContent=completed;$('overdue').textContent=tasks.filter(isOverdue).length;
+  $('progressText').textContent=percent+'%';$('progressFill').style.width=percent+'%';
+  $('progressCaption').textContent=tasks.length?completed+' of '+tasks.length+' tasks completed.':'Add a task to begin tracking your progress.';
+}
+['search','filter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('clearSearch').onclick=()=>{$('search').value='';$('filter').value='all';$('sort').value='priority';render();};
+render();
+</script>
+</body>
+</html>
