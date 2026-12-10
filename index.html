@@ -82,6 +82,16 @@ footer{text-align:center;color:#98a1b3;font-size:11px;padding:22px}
     <div class="header-date" id="headerDate"></div>
   </div>
 </header>
+
+<section style="max-width:1180px;margin:18px auto;padding:15px 18px;background:white;border-radius:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+  <span id="authStatus" style="flex:1;font-size:14px;color:#536079;">You are browsing as a guest.</span>
+  <button class="secondary" id="loginBtn">Login</button>
+  <button class="primary" id="signupBtn">Sign Up</button>
+  <button class="secondary" id="logoutBtn" hidden>Logout</button>
+</section>
+
+<div id="authMessage" style="max-width:1180px;margin:0 auto;padding:0 18px;font-size:13px;"></div>
+
 <main>
   <section class="welcome">
     <div><h2>Your priorities, clearly organised.</h2><p>Put every task in the right quadrant and focus on what matters most.</p></div>
